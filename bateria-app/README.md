@@ -18,6 +18,10 @@ aro, chimbal (fechado, aberto e no pé), prato de ataque, prato de condução
   e botões para desligar instrumentos (para você tocar a parte que quiser).
 - A grade "A levada" mostra o que cada peça toca, com o passo atual marcado.
 
+Visual no mesmo padrão do Flauta Guia e do Flauta Doce Guia: abertura animada,
+apresentação, telas Início, Tocar, Ritmos, Ajustes e Guia com navegação embaixo.
+Imagens geradas por `tools/gerar-imagens.cjs` e ícones por `tools/gerar-icone.cjs`.
+
 Todos os sons são gerados pelo próprio app (Web Audio), sem arquivos de áudio.
 O agendador de tempo é o mesmo do metrônomo do Flauta Guia.
 

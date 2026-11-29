@@ -99,8 +99,7 @@ function start() {
   seq.next = ac.currentTime + 0.08;
   tick();
   seq.timer = setInterval(tick, 25);
-  $('play').textContent = '⏹ Parar';
-  $('play').classList.add('on');
+  setPlayUi(true);
   keepAwake(true);
 }
 
@@ -108,8 +107,7 @@ function stop() {
   seq.playing = false;
   clearInterval(seq.timer);
   seq.queue = [];
-  $('play').textContent = '▶ Tocar';
-  $('play').classList.remove('on');
+  setPlayUi(false);
   $('beats').querySelectorAll('i').forEach((d) => d.classList.remove('on'));
   $('grid').querySelectorAll('.now').forEach((c) => c.classList.remove('now'));
   $('count').style.opacity = 0;
@@ -142,8 +140,6 @@ function flash(id, vel = 1) {
     g.animate([{ transform: 'scale(1.025)' }, { transform: 'scale(1)' }], { duration: 160, easing: 'ease-out' });
   }
 }
-$('pc-k').style.transformBox = 'fill-box';
-$('pc-k').style.transformOrigin = 'center';
 
 let acRef = null;
 function frame() {
@@ -217,6 +213,7 @@ function selectPattern(i) {
   }
   renderSuggest(next);
   renderSheet();
+  renderHome();
 }
 
 $('prev').addEventListener('click', () => selectPattern(patIndex - 1));
@@ -245,29 +242,23 @@ function renderGrid() {
   g.innerHTML = html;
 }
 
-// Lista
+// Lista de ritmos (tela Ritmos)
 function renderSheet() {
-  $('sheet-list').innerHTML = CATEGORIES.map((cat) => {
+  $('rhythm-list').innerHTML = CATEGORIES.map((cat) => {
     const items = PATTERNS.map((p, i) => ({ p, i })).filter(({ p }) => p.cat === cat);
-    return `<h3>${cat}</h3>` + items.map(({ p, i }) => `
-      <button class="r-item ${i === patIndex ? 'on' : ''}" data-i="${i}">
-        <b>${p.name}</b><small>${p.sig} · ${p.bpm} BPM</small>
+    return `<div class="cat-title">${cat}</div>` + items.map(({ p, i }) => `
+      <button class="lesson-item r-item ${i === patIndex ? 'current' : ''}" data-i="${i}">
+        <span class="lesson-num">${p.sig}</span>
+        <span class="lesson-body"><b>${p.name}</b><small>${p.desc} · ${p.bpm} BPM</small></span>
+        <span class="lesson-go">›</span>
       </button>`).join('');
   }).join('');
-  $('sheet-list').querySelectorAll('.r-item').forEach((b) => b.addEventListener('click', () => {
+  $('rhythm-list').querySelectorAll('.r-item').forEach((b) => b.addEventListener('click', () => {
     selectPattern(+b.dataset.i);
-    closeSheet();
+    showScreen('tocar');
   }));
 }
-function openSheet() {
-  $('sheet').hidden = false;
-  const on = $('sheet-list').querySelector('.on');
-  if (on) on.scrollIntoView({ block: 'center' });
-}
-function closeSheet() { $('sheet').hidden = true; }
-$('open-list').addEventListener('click', openSheet);
-$('sheet-bg').addEventListener('click', closeSheet);
-$('sheet-close').addEventListener('click', closeSheet);
+$('open-list').addEventListener('click', () => showScreen('ritmos'));
 
 // ---------- Andamento ----------
 function setBpm(b) {
@@ -275,9 +266,10 @@ function setBpm(b) {
   $('bpm').textContent = bpm;
   $('tempo-name').textContent = tempoName(bpm);
   $('slider').value = bpm;
-  $('chips').querySelectorAll('button').forEach((c) => c.classList.toggle('on', +c.dataset.v === bpm));
+  $('chips').querySelectorAll('button').forEach((c) => c.classList.toggle('current', +c.dataset.v === bpm));
   store.set('bpm', bpm);
   renderSuggest();
+  renderHome();
 }
 
 function renderSuggest(p = seq.pending || cp) {
@@ -288,7 +280,7 @@ function renderSuggest(p = seq.pending || cp) {
 }
 $('suggest').addEventListener('click', () => setBpm(+$('suggest').dataset.v));
 
-$('chips').innerHTML = CHIPS.map((v) => `<button data-v="${v}">${v}</button>`).join('');
+$('chips').innerHTML = CHIPS.map((v) => `<button class="chip" data-v="${v}">${v}</button>`).join('');
 $('chips').querySelectorAll('button').forEach((c) => c.addEventListener('click', () => setBpm(+c.dataset.v)));
 $('slider').addEventListener('input', (e) => setBpm(+e.target.value));
 
@@ -349,7 +341,114 @@ async function keepAwake(on) {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && seq.playing) keepAwake(true); });
 
+// ---------- Telas ----------
+const SCREEN_TITLES = { inicio: 'Início', tocar: 'Bateria', ritmos: 'Ritmos', ajustes: 'Ajustes', guia: 'Guia' };
+let screen = 'inicio';
+function showScreen(name) {
+  screen = name;
+  document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === 'screen-' + name));
+  document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.screen === name));
+  $('topbar-sub').textContent = SCREEN_TITLES[name];
+  if (name === 'ritmos') {
+    const on = $('rhythm-list').querySelector('.current');
+    if (on) on.scrollIntoView({ block: 'center' });
+  } else window.scrollTo(0, 0);
+}
+document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => showScreen(b.dataset.screen)));
+document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => showScreen(b.dataset.go)));
+
+function toast(msg, ms = 3000) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.hidden = true; }, ms);
+}
+
+function setPlayUi(on) {
+  $('play').textContent = on ? '⏹ Parar' : '▶ Tocar';
+  $('play').classList.toggle('on', on);
+  $('home-continue').classList.toggle('on', on);
+  $('home-continue').querySelector('.bc-kicker').textContent = on ? 'Tocando agora · toque para parar' : 'Continuar tocando';
+}
+
 // ---------- Início ----------
+const TIPS = [
+  'Comece mais devagar do que a música original e vá subindo de 5 em 5 BPM.',
+  'Não sabe o andamento? Toque quatro vezes em "Toque o tempo" acompanhando a música.',
+  'Bateristas: desligue em Ajustes a peça que vocês querem treinar e toquem no lugar dela.',
+  'A virada a cada 4 ou 8 compassos ajuda a sentir onde começam as partes da música.',
+  'Use fone de ouvido para ouvir bem o bumbo e a caixa.',
+  'O samba, o pagode e a bossa nova são contados em 2, mas aqui aparecem em 4 tempos (dois compassos de 2/4).',
+  'No 6/8, o andamento é contado em colcheias: seis batidas por compasso.',
+  'Toque nas peças do desenho para ouvir o som de cada uma.',
+];
+function renderHome() {
+  const p = seq.pending || cp;
+  $('home-continue-title').textContent = `${p.name} · ${bpm} BPM`;
+  const h = new Date().getHours();
+  $('home-greet').textContent = h < 12 ? 'Bom dia!' : h < 18 ? 'Boa tarde!' : 'Boa noite!';
+}
+$('home-tip').textContent = TIPS[Math.floor(Date.now() / 86400000) % TIPS.length];
+$('home-count').textContent = `${PATTERNS.length} levadas`;
+$('home-continue').addEventListener('click', () => {
+  if (seq.playing) { stop(); return; }
+  showScreen('tocar');
+  start();
+});
+$('home-metro').addEventListener('click', () => {
+  selectPattern(PATTERNS.findIndex((p) => p.id === 'clique'));
+  showScreen('tocar');
+});
+
+// ---------- Abertura e apresentação ----------
+function runIntro() {
+  const intro = $('intro');
+  intro.classList.add('play');
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    intro.classList.add('out');
+    setTimeout(() => {
+      intro.hidden = true;
+      startOnboarding(); // a apresentação aparece sempre que o app abre
+    }, 450);
+  };
+  intro.addEventListener('click', finish);
+  Promise.all([kitReady, new Promise((ok) => setTimeout(ok, 2800))]).then(finish);
+}
+
+function startOnboarding() {
+  const onb = $('onb');
+  onb.hidden = false;
+  const slides = onb.querySelectorAll('.onb-slide');
+  const dots = onb.querySelectorAll('#onb-dots i');
+  let idx = 0;
+  const go = (i) => {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    $('onb-track').style.transform = `translateX(${-idx * 100}%)`;
+    dots.forEach((dot, k) => dot.classList.toggle('on', k === idx));
+    $('onb-next').textContent = idx === slides.length - 1 ? 'Começar' : 'Próximo';
+  };
+  const end = () => {
+    store.set('onboarded', true);
+    onb.classList.add('out');
+    setTimeout(() => { onb.hidden = true; }, 400);
+  };
+  $('onb-next').onclick = () => (idx === slides.length - 1 ? end() : go(idx + 1));
+  $('onb-skip').onclick = end;
+  let x0 = null;
+  onb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  onb.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+}
+
+// ---------- Começo ----------
 $('play').addEventListener('click', () => (seq.playing ? stop() : start()));
 document.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); $('play').click(); } });
 
@@ -358,11 +457,11 @@ renderSheet();
 renderOpts();
 setBpm(bpm);
 
-loadKit().then(() => {
+const kitReady = loadKit().then(() => {
   setVolume(opts.vol / 100);
   acRef = audioContext();
-  $('loading').classList.add('gone');
   requestAnimationFrame(frame);
 }).catch((err) => {
-  $('loading').textContent = 'Não foi possível carregar os sons: ' + err.message;
+  toast('Não foi possível carregar os sons: ' + err.message, 8000);
 });
+runIntro();

@@ -8,27 +8,48 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="app">
-    <header class="top">
-      <div class="brand">
-        <svg class="brand-ico" viewBox="0 0 40 40" aria-hidden="true">
-          <ellipse cx="20" cy="13" rx="15" ry="5" fill="#f5a524"/>
-          <path d="M5 13v13c0 3 7 6 15 6s15-3 15-6V13c0 3-7 6-15 6S5 16 5 13z" fill="#c2410c"/>
-          <path d="M5 16l6 15M35 16l-6 15M13 18.5l7 13.5 7-13.5" stroke="#ffd88a" stroke-width="1.4" fill="none"/>
-          <line x1="8" y1="2" x2="22" y2="11" stroke="#eef1f8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="33" y1="3" x2="21" y2="11" stroke="#eef1f8" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-        <div>
-          <h1>Bateria Guia</h1>
-          <small>Sua bateria para acompanhar</small>
+  <header class="topbar">
+    <img class="logo" src="img/logo.png" alt="" aria-hidden="true">
+    <h1>Bateria <span class="gold">Guia</span></h1>
+    <span class="topbar-sub" id="topbar-sub">Início</span>
+  </header>
+
+  <main>
+    <!-- ============ INÍCIO ============ -->
+    <section class="screen active" id="screen-inicio">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="kicker" id="home-greet">Olá!</div>
+          <h2 class="hero-title">Bora<br>tocar junto?</h2>
+          <p class="muted">Escolha o ritmo e o andamento, e a bateria acompanha você.</p>
         </div>
       </div>
-      <div class="bar-info" id="bar-info"></div>
-    </header>
+      <button class="btn btn-primary btn-big btn-continue" id="home-continue">
+        <span class="bc-kicker">Continuar tocando</span>
+        <span class="bc-title" id="home-continue-title">Rock básico · 110 BPM</span>
+      </button>
 
-    <!-- Desenho da bateria -->
-    <section class="kit-card">
-      <svg id="kit" viewBox="0 0 400 290" aria-label="Bateria">
+      <button class="tile tile-wide" data-go="tocar">
+        <span class="tile-ico ti-red"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 3l6 5M19 3l-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="tile-body"><b>Bateria</b><small>Desenho da bateria, andamento e tocar</small></span>
+        <span class="tile-go">›</span>
+      </button>
+      <div class="tiles">
+        <button class="tile" data-go="ritmos"><span class="tile-ico ti-gold"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/></svg></span><b>Ritmos</b><small id="home-count">41 levadas</small></button>
+        <button class="tile" id="home-metro"><span class="tile-ico ti-green"><svg viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 15l5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 17h10" stroke="currentColor" stroke-width="2"/></svg></span><b>Metrônomo</b><small>Só o aro marcando</small></button>
+        <button class="tile" data-go="ajustes"><span class="tile-ico ti-blue"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b>Ajustes</b><small>Contagem, viradas, peças</small></button>
+        <button class="tile" data-go="guia"><span class="tile-ico ti-rose"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 4v14h-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b>Guia</b><small>Como usar e dicas</small></button>
+      </div>
+      <div class="card tip-day">
+        <div class="kicker">Dica do dia</div>
+        <p id="home-tip"></p>
+      </div>
+    </section>
+
+    <!-- ============ TOCAR ============ -->
+    <section class="screen" id="screen-tocar">
+      <div class="card kit-card">
+        <svg id="kit" viewBox="0 0 400 290" aria-label="Bateria">
         <defs>
           <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stop-color="#4b5263"/><stop offset=".5" stop-color="#c9ced8"/><stop offset="1" stop-color="#4b5263"/>
@@ -140,91 +161,309 @@
           <text x="20" y="108" class="lbl">Chimbal</text>
         </g>
       </svg>
-      <div class="count" id="count"></div>
-    </section>
+        <div class="kit-count" id="count"></div>
+        <div class="kit-bar" id="bar-info"></div>
+      </div>
 
-    <!-- Ritmo -->
-    <section class="card rhythm">
-      <button class="nav-btn" id="prev" aria-label="Ritmo anterior">‹</button>
-      <button class="rhythm-main" id="open-list">
-        <span class="rhythm-cat" id="r-cat"></span>
-        <span class="rhythm-name" id="r-name"></span>
-        <span class="rhythm-more">Trocar ritmo ▾</span>
-      </button>
-      <button class="nav-btn" id="next" aria-label="Próximo ritmo">›</button>
-      <p class="rhythm-desc" id="r-desc"></p>
-      <div class="beats" id="beats"></div>
-    </section>
+      <div class="card rhythm">
+        <button class="btn r-nav" id="prev" aria-label="Ritmo anterior">‹</button>
+        <button class="rhythm-main" id="open-list">
+          <span class="kicker" id="r-cat"></span>
+          <span class="rhythm-name" id="r-name"></span>
+          <span class="rhythm-more">Trocar ritmo ›</span>
+        </button>
+        <button class="btn r-nav" id="next" aria-label="Próximo ritmo">›</button>
+        <p class="muted rhythm-desc" id="r-desc"></p>
+        <div class="metro-dots" id="beats"></div>
+      </div>
 
-    <!-- Andamento -->
-    <section class="card tempo">
-      <div class="tempo-row">
-        <button class="round" id="minus" aria-label="Diminuir">−</button>
-        <div class="bpm-box">
-          <div class="bpm" id="bpm">110</div>
-          <div class="bpm-unit">BPM · <span id="tempo-name">Allegro</span></div>
+      <div class="card">
+        <div class="metro-bpm">
+          <button class="btn btn-round" id="minus" aria-label="Diminuir">−</button>
+          <div class="metro-val"><b id="bpm">110</b><small>BPM · <b id="tempo-name">Moderato</b></small></div>
+          <button class="btn btn-round" id="plus" aria-label="Aumentar">+</button>
         </div>
-        <button class="round" id="plus" aria-label="Aumentar">+</button>
-      </div>
-      <input type="range" id="slider" min="30" max="260" step="1" value="110" aria-label="Andamento">
-      <div class="chips" id="chips"></div>
-      <div class="tempo-actions">
-        <button class="ghost" id="tap">👆 Toque o tempo</button>
-        <button class="ghost" id="suggest"></button>
-      </div>
-    </section>
-
-    <button class="play" id="play">▶ Tocar</button>
-
-    <!-- Opções -->
-    <section class="card opts">
-      <h2>Opções</h2>
-      <div class="opt">
-        <span>Contagem antes de começar</span>
-        <button class="switch" id="opt-count" role="switch"></button>
-      </div>
-      <div class="opt">
-        <span>Prato no começo e após a virada</span>
-        <button class="switch" id="opt-crash" role="switch"></button>
-      </div>
-      <div class="opt">
-        <span>Virada</span>
-        <div class="seg" id="opt-fill">
-          <button data-v="0">Sem</button><button data-v="4">A cada 4</button><button data-v="8">A cada 8</button>
+        <input type="range" class="slider" id="slider" min="30" max="260" step="1" value="110" aria-label="Andamento">
+        <div class="bpm-chips" id="chips"></div>
+        <div class="row">
+          <button class="btn" id="tap">👆 Toque o tempo</button>
+          <button class="btn" id="suggest"></button>
         </div>
       </div>
-      <div class="opt col">
-        <span>Instrumentos <small>(desligue o que você mesmo vai tocar)</small></span>
+
+      <div class="play-dock"><button class="btn btn-primary btn-big" id="play">▶ Tocar</button></div>
+
+      <div class="card">
+        <h2>A levada</h2>
+        <p class="muted">O que cada peça toca. Toque no desenho para ouvir cada peça.</p>
+        <div class="grid-wrap"><div class="grid" id="grid"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ RITMOS ============ -->
+    <section class="screen" id="screen-ritmos">
+      <div id="rhythm-list"></div>
+    </section>
+
+    <!-- ============ AJUSTES ============ -->
+    <section class="screen" id="screen-ajustes">
+      <div class="card">
+        <h2>Como a bateria toca</h2>
+        <div class="opt">
+          <span class="opt-txt"><b>Contagem</b><small>Um compasso no aro antes de começar</small></span>
+          <button class="switch" id="opt-count" role="switch" aria-label="Contagem"></button>
+        </div>
+        <div class="opt">
+          <span class="opt-txt"><b>Prato de ataque</b><small>No começo e depois de cada virada</small></span>
+          <button class="switch" id="opt-crash" role="switch" aria-label="Prato de ataque"></button>
+        </div>
+        <div class="opt col">
+          <span class="opt-txt"><b>Virada</b><small>Frase nos tons no fim do compasso</small></span>
+          <div class="seg" id="opt-fill"><button data-v="0">Sem virada</button><button data-v="4">A cada 4</button><button data-v="8">A cada 8</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Instrumentos</h2>
+        <p class="muted">Desligue a peça que você mesmo vai tocar.</p>
         <div class="mutes" id="mutes">
           <button data-g="k">Bumbo</button><button data-g="s">Caixa</button><button data-g="h">Chimbal</button><button data-g="c">Pratos</button><button data-g="t">Tons</button>
         </div>
       </div>
-      <div class="opt col">
-        <span>Volume</span>
-        <input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume">
+      <div class="card">
+        <h2>Volume</h2>
+        <input type="range" class="slider" id="vol" min="0" max="100" value="80" aria-label="Volume">
       </div>
     </section>
 
-    <!-- Levada -->
-    <section class="card groove">
-      <h2>A levada <small>(o que cada peça toca)</small></h2>
-      <div class="grid-wrap"><div class="grid" id="grid"></div></div>
-      <p class="hint">Toque nas peças do desenho para ouvir cada uma.</p>
+    <!-- ============ GUIA ============ -->
+    <section class="screen" id="screen-guia">
+      <details class="card acc" open>
+        <summary>Como usar</summary>
+        <p>1. Em <b>Ritmos</b>, escolha a levada da música que você vai tocar.</p>
+        <p>2. Ajuste o <b>andamento</b> com − e + (segure para ir mais rápido), com a barra ou tocando quatro vezes em <b>Toque o tempo</b> no ritmo da música.</p>
+        <p>3. Toque em <b>▶ Tocar</b>. A bateria conta um compasso no aro e começa. O desenho acende cada peça na hora em que ela é tocada.</p>
+        <p>Você pode trocar de ritmo com a bateria tocando: o novo ritmo entra no começo do próximo compasso.</p>
+      </details>
+      <details class="card acc">
+        <summary>As peças da bateria</summary>
+        <p><b>Bumbo:</b> o tambor grande tocado com o pé. Marca a base do ritmo.</p>
+        <p><b>Caixa:</b> o tambor com esteira, em geral no 2 e no 4. No <b>aro</b>, o som fica seco e suave.</p>
+        <p><b>Chimbal:</b> dois pratos juntos. Fechado faz "tchi", aberto faz "tsss" e com o pé faz "tchic".</p>
+        <p><b>Prato de ataque:</b> para destacar o começo das partes. <b>Prato de condução:</b> marca a pulsação; a cúpula (centro) soa como um sino.</p>
+        <p><b>Tons e surdo:</b> tambores usados nas viradas e em algumas levadas.</p>
+      </details>
+      <details class="card acc">
+        <summary>Andamentos</summary>
+        <p>BPM são batidas por minuto. Nomes tradicionais: <b>Largo</b> (40–59), <b>Larghetto</b> (60–65), <b>Adagio</b> (66–75), <b>Andante</b> (76–107), <b>Moderato</b> (108–119), <b>Allegro</b> (120–155), <b>Vivace</b> (156–175), <b>Presto</b> (176–199) e <b>Prestíssimo</b> (200 ou mais).</p>
+        <p>No 6/8 o andamento é contado em colcheias (seis por compasso).</p>
+      </details>
+      <details class="card acc">
+        <summary>Dicas para tocar junto</summary>
+        <p>Comece mais devagar do que a música original e vá subindo de 5 em 5 BPM.</p>
+        <p>Use fone de ouvido ou uma caixinha de som para ouvir bem o bumbo.</p>
+        <p>Se você toca bateria, desligue em <b>Ajustes</b> a peça que quer treinar e toque no lugar dela.</p>
+      </details>
     </section>
-
     <footer class="credit"><span class="credit-line"></span><span class="credit-text">Um programa de <b>Fernando Bacelar</b></span><span class="credit-line"></span></footer>
+  </main>
+
+  <nav class="bottomnav" id="bottomnav">
+    <button class="nav-btn active" data-screen="inicio"><svg viewBox="0 0 24 24" class="ico"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Início</button>
+    <button class="nav-btn" data-screen="tocar"><svg viewBox="0 0 24 24" class="ico"><ellipse cx="12" cy="9" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 3l6 5M19 3l-6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tocar</button>
+    <button class="nav-btn" data-screen="ritmos"><svg viewBox="0 0 24 24" class="ico"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/></svg>Ritmos</button>
+    <button class="nav-btn" data-screen="ajustes"><svg viewBox="0 0 24 24" class="ico"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Ajustes</button>
+    <button class="nav-btn" data-screen="guia"><svg viewBox="0 0 24 24" class="ico"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 4v14h-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Guia</button>
+  </nav>
+
+  <!-- Abertura animada -->
+  <div class="intro" id="intro">
+    <div class="intro-bg"></div>
+    <div class="intro-glow"></div>
+    <div class="intro-rings"><i></i><i></i><i></i></div>
+    <div class="intro-logo" id="intro-logo"><img src="img/logo.png" alt=""><span class="shine"></span></div>
+    <div class="intro-word"><span>Bateria</span> <span class="gold">Guia</span></div>
+    <div class="intro-tag">Sua bateria para acompanhar</div>
+    <div class="intro-credit">Um programa de <b>Fernando Bacelar</b></div>
+    <div class="intro-bar"><i></i></div>
   </div>
 
-  <!-- Lista de ritmos -->
-  <div class="sheet" id="sheet" hidden>
-    <div class="sheet-bg" id="sheet-bg"></div>
-    <div class="sheet-panel">
-      <div class="sheet-head"><b>Escolha o ritmo</b><button class="x" id="sheet-close" aria-label="Fechar">✕</button></div>
-      <div class="sheet-list" id="sheet-list"></div>
+  <!-- Apresentação -->
+  <div class="onb" id="onb" hidden>
+    <button class="onb-skip" id="onb-skip">Pular</button>
+    <div class="onb-track" id="onb-track">
+      <div class="onb-slide">
+        <div class="onb-art"><svg class="oa-kit" viewBox="0 0 400 290" aria-hidden="true">
+        <defs>
+          <linearGradient id="og-metal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#4b5263"/><stop offset=".5" stop-color="#c9ced8"/><stop offset="1" stop-color="#4b5263"/>
+          </linearGradient>
+          <radialGradient id="og-cym" cx=".5" cy=".45" r=".6">
+            <stop offset="0" stop-color="#fff3c4"/><stop offset=".18" stop-color="#e9b44c"/><stop offset=".7" stop-color="#c58a22"/><stop offset="1" stop-color="#7a4f0c"/>
+          </radialGradient>
+          <linearGradient id="og-shell" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5b0f12"/><stop offset=".35" stop-color="#c0262d"/><stop offset=".55" stop-color="#e2474d"/><stop offset="1" stop-color="#4a0b0e"/>
+          </linearGradient>
+          <linearGradient id="og-snare" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5e6678"/><stop offset=".45" stop-color="#e6eaf0"/><stop offset=".6" stop-color="#ffffff"/><stop offset="1" stop-color="#5e6678"/>
+          </linearGradient>
+          <radialGradient id="og-head" cx=".5" cy=".4" r=".7">
+            <stop offset="0" stop-color="#fbfaf5"/><stop offset="1" stop-color="#cfcab8"/>
+          </radialGradient>
+          <radialGradient id="og-kick" cx=".45" cy=".4" r=".75">
+            <stop offset="0" stop-color="#2a2f45"/><stop offset="1" stop-color="#10131f"/>
+          </radialGradient>
+          <radialGradient id="og-glow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffd88a" stop-opacity=".95"/><stop offset=".6" stop-color="#f5a524" stop-opacity=".55"/><stop offset="1" stop-color="#f5a524" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- pedestais -->
+        <g class="stands" stroke="url(#og-metal)" stroke-width="3" fill="none" stroke-linecap="round">
+          <path d="M92 64 L86 268 M86 268 l-22 14 M86 268 l22 14"/>
+          <path d="M318 76 L326 268 M326 268 l-22 14 M326 268 l22 14"/>
+          <path d="M46 130 L46 268 M46 268 l-20 14 M46 268 l20 14"/>
+          <path d="M108 204 L108 262 M108 262 l-18 18 M108 262 l18 18"/>
+          <path d="M290 222 l-6 54 M350 222 l6 54"/>
+          <path d="M200 140 L200 128 M168 126 L200 140 L232 126"/>
+        </g>
+
+        <!-- Prato de ataque -->
+        <g class="pc cym" data-pc="c">
+          <ellipse class="glow" cx="92" cy="62" rx="76" ry="30" fill="url(#og-glow)" opacity="0"/>
+          <g class="wob">
+            <ellipse cx="92" cy="62" rx="60" ry="13" fill="url(#og-cym)" stroke="#6b430a" stroke-width="1" transform="rotate(-10 92 62)"/>
+            <ellipse cx="92" cy="61" rx="7" ry="2.6" fill="#f7dc93" transform="rotate(-10 92 62)"/>
+          </g>
+          <text x="40" y="30" class="lbl">Ataque</text>
+        </g>
+
+        <!-- Prato de condução -->
+        <g class="pc cym" data-pc="r">
+          <ellipse class="glow" cx="318" cy="74" rx="80" ry="32" fill="url(#og-glow)" opacity="0"/>
+          <g class="wob">
+            <ellipse cx="318" cy="74" rx="64" ry="14" fill="url(#og-cym)" stroke="#6b430a" stroke-width="1" transform="rotate(9 318 74)"/>
+            <ellipse class="bell" cx="318" cy="73" rx="11" ry="4" fill="#f7dc93" stroke="#a8740f" stroke-width=".8" transform="rotate(9 318 74)"/>
+          </g>
+          <text x="330" y="44" class="lbl">Condução</text>
+        </g>
+
+        <!-- Bumbo -->
+        <g class="pc" data-pc="k">
+          <circle class="glow oa-glow" cx="200" cy="208" r="86" fill="url(#og-glow)"/>
+          <circle cx="200" cy="208" r="64" fill="url(#og-shell)"/>
+          <circle cx="200" cy="208" r="56" fill="url(#og-kick)" stroke="#d7dce4" stroke-width="2.5"/>
+          <circle cx="200" cy="208" r="40" fill="none" stroke="#f5a524" stroke-width="1.5" opacity=".7"/>
+          <text x="200" y="204" text-anchor="middle" class="kick-logo">BATERIA</text>
+          <text x="200" y="219" text-anchor="middle" class="kick-logo sm">GUIA</text>
+          <g fill="#c9ced8"><circle cx="200" cy="146" r="3"/><circle cx="200" cy="270" r="3"/><circle cx="138" cy="208" r="3"/><circle cx="262" cy="208" r="3"/>
+            <circle cx="156" cy="164" r="3"/><circle cx="244" cy="164" r="3"/><circle cx="156" cy="252" r="3"/><circle cx="244" cy="252" r="3"/></g>
+          <text x="200" y="286" text-anchor="middle" class="lbl">Bumbo</text>
+        </g>
+
+        <!-- Tom 1 -->
+        <g class="pc" data-pc="t1">
+          <ellipse class="glow" cx="164" cy="112" rx="52" ry="36" fill="url(#og-glow)" opacity="0"/>
+          <path d="M134 102 v30 a30 8 0 0 0 60 0 v-30z" fill="url(#og-shell)"/>
+          <ellipse cx="164" cy="102" rx="30" ry="8" fill="url(#og-head)" stroke="#a7afbe" stroke-width="2"/>
+          <text x="164" y="88" text-anchor="middle" class="lbl">Tom 1</text>
+        </g>
+
+        <!-- Tom 2 -->
+        <g class="pc" data-pc="t2">
+          <ellipse class="glow" cx="238" cy="114" rx="56" ry="38" fill="url(#og-glow)" opacity="0"/>
+          <path d="M206 104 v32 a32 8.5 0 0 0 64 0 v-32z" fill="url(#og-shell)"/>
+          <ellipse cx="238" cy="104" rx="32" ry="8.5" fill="url(#og-head)" stroke="#a7afbe" stroke-width="2"/>
+          <text x="238" y="90" text-anchor="middle" class="lbl">Tom 2</text>
+        </g>
+
+        <!-- Surdo -->
+        <g class="pc" data-pc="t3">
+          <ellipse class="glow" cx="320" cy="190" rx="64" ry="50" fill="url(#og-glow)" opacity="0"/>
+          <path d="M280 166 v56 a40 10 0 0 0 80 0 v-56z" fill="url(#og-shell)"/>
+          <ellipse cx="320" cy="166" rx="40" ry="10" fill="url(#og-head)" stroke="#a7afbe" stroke-width="2"/>
+          <text x="370" y="200" class="lbl">Surdo</text>
+        </g>
+
+        <!-- Caixa -->
+        <g class="pc" data-pc="s">
+          <ellipse class="glow oa-glow" style="animation-delay:.5s" cx="108" cy="186" rx="56" ry="34" fill="url(#og-glow)"/>
+          <path d="M70 178 v20 a38 9.5 0 0 0 76 0 v-20z" fill="url(#og-snare)"/>
+          <g stroke="#5e6678" stroke-width="1.4"><line x1="80" y1="183" x2="80" y2="203"/><line x1="96" y1="186" x2="96" y2="206"/><line x1="120" y1="186" x2="120" y2="206"/><line x1="136" y1="183" x2="136" y2="203"/></g>
+          <ellipse class="rim" cx="108" cy="178" rx="38" ry="9.5" fill="url(#og-head)" stroke="#a7afbe" stroke-width="2.5"/>
+          <text x="50" y="214" class="lbl">Caixa</text>
+        </g>
+
+        <!-- Chimbal -->
+        <g class="pc cym" data-pc="h">
+          <ellipse class="glow" cx="46" cy="128" rx="52" ry="26" fill="url(#og-glow)" opacity="0"/>
+          <ellipse cx="46" cy="134" rx="38" ry="7.5" fill="url(#og-cym)" stroke="#6b430a" stroke-width="1"/>
+          <g class="hh-top">
+            <ellipse cx="46" cy="128" rx="38" ry="7.5" fill="url(#og-cym)" stroke="#6b430a" stroke-width="1"/>
+            <ellipse cx="46" cy="127" rx="5" ry="2" fill="#f7dc93"/>
+          </g>
+          <text x="20" y="108" class="lbl">Chimbal</text>
+        </g>
+      </svg></div>
+        <h2>Uma bateria de verdade</h2>
+        <p>Como um metrônomo, mas em vez do tic-tac você ouve bumbo, caixa, chimbal, pratos e tons. O desenho mostra cada peça tocando.</p>
+      </div>
+      <div class="onb-slide">
+        <div class="onb-art"><svg viewBox="0 0 320 240" aria-hidden="true">
+  <g font-family="system-ui,Roboto,sans-serif">
+  <rect x="20" y="10" width="280" height="50" rx="16" fill="rgba(23,31,56,.9)" stroke="#f5a524"/>
+  <rect x="34" y="21" width="28" height="28" rx="9" fill="#f5a524"/><text x="48" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#1a1206">4/4</text>
+  <text x="76" y="40" font-size="16" font-weight="800" fill="#eef1f8">Rock básico</text>
+  <rect x="20" y="70" width="280" height="50" rx="16" fill="rgba(23,31,56,.9)" stroke="rgba(148,163,214,.2)"/>
+  <rect x="34" y="81" width="28" height="28" rx="9" fill="#f5a524"/><text x="48" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#1a1206">2/4</text>
+  <text x="76" y="100" font-size="16" font-weight="800" fill="#eef1f8">Samba</text>
+  <rect x="20" y="130" width="280" height="50" rx="16" fill="rgba(23,31,56,.9)" stroke="rgba(148,163,214,.2)"/>
+  <rect x="34" y="141" width="28" height="28" rx="9" fill="#f5a524"/><text x="48" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#1a1206">2/4</text>
+  <text x="76" y="160" font-size="16" font-weight="800" fill="#eef1f8">Bossa nova</text>
+  <rect x="20" y="190" width="280" height="50" rx="16" fill="rgba(23,31,56,.9)" stroke="rgba(148,163,214,.2)"/>
+  <rect x="34" y="201" width="28" height="28" rx="9" fill="#f5a524"/><text x="48" y="220" text-anchor="middle" font-size="11" font-weight="800" fill="#1a1206">3/4</text>
+  <text x="76" y="220" font-size="16" font-weight="800" fill="#eef1f8">Valsa</text>
+  </g></svg></div>
+        <h2>41 ritmos</h2>
+        <p>Rock, pop, samba, pagode, bossa nova, baião, xote, sertanejo, funk, reggae, bolero, salsa, blues, jazz, valsa e muito mais.</p>
+      </div>
+      <div class="onb-slide">
+        <div class="onb-art"><svg viewBox="0 0 320 220" aria-hidden="true">
+  <g font-family="system-ui,Roboto,sans-serif" text-anchor="middle">
+  <circle cx="50" cy="80" r="27" fill="rgba(255,255,255,.06)" stroke="rgba(148,163,214,.2)"/><text x="50" y="90" font-size="28" fill="#ffd88a">−</text>
+  <circle cx="270" cy="80" r="27" fill="rgba(255,255,255,.06)" stroke="rgba(148,163,214,.2)"/><text x="270" y="90" font-size="28" fill="#ffd88a">+</text>
+  <text x="160" y="100" font-size="72" font-weight="800" fill="#f5a524">96</text>
+  <text x="160" y="126" font-size="14" fill="#8e98b3">BPM · Andante</text>
+  <circle class="oa-dot" cx="118" cy="170" r="10" fill="rgba(255,255,255,.15)" stroke="#f5a524" stroke-width="2"/>
+  <circle class="oa-dot" cx="146" cy="170" r="10" fill="rgba(255,255,255,.15)"/>
+  <circle class="oa-dot" cx="174" cy="170" r="10" fill="rgba(255,255,255,.15)"/>
+  <circle class="oa-dot" cx="202" cy="170" r="10" fill="rgba(255,255,255,.15)"/>
+  </g></svg></div>
+        <h2>No andamento da sua música</h2>
+        <p>De 30 a 260 BPM. Ajuste com − e +, com a barra ou batendo o tempo na tela.</p>
+      </div>
+      <div class="onb-slide">
+        <div class="onb-art"><svg viewBox="0 0 320 200" aria-hidden="true">
+  <g font-family="system-ui,Roboto,sans-serif" text-anchor="middle" font-weight="800" font-size="15">
+  <rect x="14" y="30" width="92" height="52" rx="16" fill="rgba(52,211,153,.16)" stroke="rgba(52,211,153,.5)"/><text x="60" y="61" fill="#34d399">Bumbo</text>
+  <rect x="114" y="30" width="92" height="52" rx="16" fill="rgba(0,0,0,.3)" stroke="rgba(148,163,214,.2)"/><text x="160" y="61" fill="#8e98b3" text-decoration="line-through">Caixa</text>
+  <rect x="214" y="30" width="92" height="52" rx="16" fill="rgba(52,211,153,.16)" stroke="rgba(52,211,153,.5)"/><text x="260" y="61" fill="#34d399">Chimbal</text>
+  <rect x="64" y="96" width="92" height="52" rx="16" fill="rgba(52,211,153,.16)" stroke="rgba(52,211,153,.5)"/><text x="110" y="127" fill="#34d399">Pratos</text>
+  <rect x="164" y="96" width="92" height="52" rx="16" fill="rgba(52,211,153,.16)" stroke="rgba(52,211,153,.5)"/><text x="210" y="127" fill="#34d399">Tons</text>
+  <text x="160" y="186" font-size="13" font-weight="600" fill="#8e98b3">Virada a cada 4 ou 8 compassos</text>
+  </g></svg></div>
+        <h2>Do seu jeito</h2>
+        <p>Contagem antes de começar, viradas e prato de ataque. Desligue a peça que você mesmo quer tocar.</p>
+      </div>
+    </div>
+    <div class="onb-credit">Um programa de <b>Fernando Bacelar</b></div>
+    <div class="onb-foot">
+      <div class="onb-dots" id="onb-dots"><i class="on"></i><i></i><i></i><i></i></div>
+      <button class="btn btn-primary onb-next" id="onb-next">Próximo</button>
     </div>
   </div>
 
-  <div class="loading" id="loading">Afinando a bateria…</div>
+  <div class="toast" id="toast" hidden></div>
+  <div class="bg-glow" aria-hidden="true"></div>
 
   <script type="module" src="js/app.js"></script>
 </body>
