@@ -1,0 +1,6 @@
+{
+  "appId": "com.bateriaguia.app",
+  "appName": "Bateria Guia",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
