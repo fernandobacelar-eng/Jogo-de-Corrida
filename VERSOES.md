@@ -32,3 +32,11 @@ App separado para saxofone alto em Mi♭, com as mesmas funções.
 - **APK:** https://github.com/fernandobacelar-eng/Jogo-de-Corrida/releases/download/sax/sax-guia.apk
 - Pasta: `sax-app/` · Identificador Android: `com.flautaguia.sax`
 - Imagens e logotipo provisórios.
+
+## Ocarina Guia (novo)
+
+App separado para ocarina de 12 furos em Dó (alto), com as mesmas funções.
+
+- **APK:** https://github.com/fernandobacelar-eng/Jogo-de-Corrida/releases/download/ocarina/ocarina-guia.apk
+- Pasta: `ocarina-app/` · Identificador Android: `com.flautaguia.ocarina`
+- Imagens e logotipo provisórios.

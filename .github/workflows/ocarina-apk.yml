@@ -1,0 +1,50 @@
+name: Gerar APK do Ocarina Guia
+
+on:
+  push:
+    paths:
+      - 'ocarina-app/**'
+      - '.github/workflows/ocarina-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ocarina-app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx cap sync android
+      - name: Compila o APK (tenta de novo se o repositório de bibliotecas falhar)
+        run: |
+          chmod +x android/gradlew && cd android
+          ./gradlew assembleDebug --no-daemon || (sleep 45 && ./gradlew assembleDebug --no-daemon --refresh-dependencies)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocarina-guia-apk
+          path: ocarina-app/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Renomeia o APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ocarina-guia.apk
+      - name: Publica o APK com link direto (release "ocarina")
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ocarina
+          target_commitish: ${{ github.sha }}
+          name: Ocarina Guia
+          body: |
+            Toque em **ocarina-guia.apk** abaixo para baixar e instalar no Android.
+            Link direto: https://github.com/${{ github.repository }}/releases/download/ocarina/ocarina-guia.apk
+          files: ocarina-app/ocarina-guia.apk
+          make_latest: false
